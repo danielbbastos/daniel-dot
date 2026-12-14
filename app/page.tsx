@@ -1,12 +1,11 @@
 import Image from "next/image";
 import Link from "next/link";
 import DeviceFrame from "@/components/DeviceFrame";
-import { LOCKTONE_CREDIT_URL } from "@/lib/links";
 
 export default function Home() {
   return (
     <div className="bento">
-      <section className="tile bento-hero reveal">
+      <Link className="tile bento-hero reveal" href="/about">
         <Image
           className="portrait"
           src="/images/daniel-portrait.jpg"
@@ -16,13 +15,16 @@ export default function Home() {
           priority
         />
         <div>
-          <h1>I design the iOS apps I ship.</h1>
+          <h1>Daniel Bastos</h1>
+          <p className="hero-role">Mobile Developer, iOS</p>
           <p>
-            Swift, SwiftUI, SwiftData and Metal. One app live on the App
-            Store, one open-source CAD app in progress.
+            Product-minded iOS developer who designs what he builds. One app
+            live on the App Store, an open-source CAD app on the way, and a
+            soft spot for interfaces that feel good to touch.
           </p>
         </div>
-      </section>
+        <span className="tile-more">More about me →</span>
+      </Link>
 
       <Link className="tile tile-soapwiz bento-soapwiz reveal" href="/work/soapwiz">
         <div className="tile-text">
@@ -49,10 +51,7 @@ export default function Home() {
       <div className="tile bento-small reveal">
         <span className="tile-label">macOS</span>
         <h2>Locktone</h2>
-        <p>
-          Music controls on the Mac Lock Screen. Built on work by{" "}
-          <a href={LOCKTONE_CREDIT_URL}>aNasiusA</a>.
-        </p>
+        <p>Music controls on the Mac Lock Screen.</p>
       </div>
 
       <div className="tile bento-small reveal">

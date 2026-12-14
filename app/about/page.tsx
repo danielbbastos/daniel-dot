@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import Link from "next/link";
 
 export const metadata: Metadata = { title: "About" };
 
@@ -47,39 +48,48 @@ export default function About() {
           />
         </div>
 
-        <div className="tile reveal">
+        <div className="tile about-story reveal">
           <p>
-            I didn&apos;t start in frontend, or on iOS. My first job out of
-            university was pure backend — PL/SQL in a warehouse, fixed hours,
-            and a growing feeling that this wasn&apos;t it. So I quit, travelled
-            for a while to figure out what actually drives me, and landed in a
-            small Portuguese startup where everything clicked: interfaces, and
-            — because the team was tiny — designing the very components I was
-            building.
+            I&apos;m a product-minded iOS developer who designs what he
+            builds. I&apos;ve been shipping software since 2017: backend
+            first, then years of web interfaces, and now native apps for
+            iPhone, iPad and Mac in Swift and SwiftUI.
           </p>
           <p>
-            That mix of design and engineering became my signature, and native
-            apps are where it fits best. Today I design and build for iPhone,
-            iPad and Mac.
+            Right now I&apos;m building my own apps.{" "}
+            <Link href="/work/soapwiz">Soapwiz</Link> is live on the App
+            Store: inventory, recipes and costed batches for soap makers,
+            designed and engineered end to end.{" "}
+            <Link href="/work/modlr3d">Modlr3D</Link> is an open-source CAD
+            app with its own Metal renderer and a built-in AI assistant. I run
+            both like team products: tickets, reviewed pull requests, CI on
+            every change. I work AI-first, with coding agents in my daily
+            loop.
+          </p>
+          <p>
+            Before that I built storefronts for a US group&apos;s six consumer
+            brands, on the best team I&apos;ve worked with. Earlier, at a small
+            Portuguese startup, I fell for interface work and doubled as the
+            team&apos;s designer, shaping the components I was building. That
+            mix of design and engineering stuck, and native apps are where it
+            fits best.
+          </p>
+          <p>
+            I love turning a problem around until I find the angle nobody
+            tried. I&apos;m looking for a small, curious team that ships things
+            people actually use. Remote, from Porto.
+          </p>
+          <p className="about-signoff">
+            Calm, curious, positive energy. I&apos;d rather ask one more
+            question than ship the wrong thing.
           </p>
         </div>
 
         <div className="tile reveal">
+          <span className="tile-label">Off screen</span>
           <p>
-            What I love most is turning a problem around and looking at it
-            from angles nobody tried yet. When I walk through my city I catch
-            myself studying gardens and public spaces, noticing how the
-            beautiful paths are often the uncomfortable ones. I bring that same
-            eye to software: interfaces should be fluid, practical and
-            accessible for everyone — without giving up beauty.
-          </p>
-        </div>
-
-        <div className="tile reveal">
-          <p>
-            Away from the keyboard I&apos;m a certified permaculture designer
-            with a garden of my own, right next to my granddad&apos;s
-            traditional farm. I play chess, make 80s-flavoured music on a
+            Certified permaculture designer with a garden right next to my
+            granddad&apos;s farm. I play chess, make 80s-flavoured music on a
             synth, practice yoga, and run a tiny book club with my girlfriend
             and friends.
           </p>

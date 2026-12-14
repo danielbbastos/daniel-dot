@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { LOCKTONE_CREDIT_URL } from "@/lib/links";
 
 export const metadata: Metadata = { title: "Work" };
 
@@ -29,7 +28,7 @@ export default function Work() {
           <h2>Locktone</h2>
           <p>
             Spotify and Apple Music controls on the Mac Lock Screen, in Liquid
-            Glass. Built on work by <a href={LOCKTONE_CREDIT_URL}>aNasiusA</a>.
+            Glass.
           </p>
         </div>
 
