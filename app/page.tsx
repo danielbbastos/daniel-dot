@@ -30,14 +30,20 @@ export default function Home() {
 
       <Link className="tile tile-soapwiz bento-soapwiz reveal" href="/work/soapwiz">
         <div className="tile-text">
-          <span className="badge">Live on the App Store</span>
-          <h2>SoapWiz</h2>
+          <div className="app-title">
+            <Image className="app-icon" src="/images/soapwiz/icon.png" alt="" width={56} height={56} />
+            <h2>SoapWiz</h2>
+          </div>
+          <span className="tile-label">iPhone · iPad · Mac coming soon</span>
           <p>Inventory, lye-calculating recipes and costed batches for soap makers.</p>
-          <span className="tile-more">Case study →</span>
+          <div className="tile-foot">
+            <span className="badge">Live on the App Store</span>
+            <span className="tile-more">Case study →</span>
+          </div>
         </div>
         <DeviceFrame
-          src="/images/soapwiz/inventory.png"
-          alt="SoapWiz inventory screen listing soap-making ingredients and stock"
+          src="/images/soapwiz/home.png"
+          alt="SoapWiz home screen with low-stock ingredients, curing batches and recipes you can make"
         />
       </Link>
 
