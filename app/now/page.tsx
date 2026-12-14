@@ -13,8 +13,8 @@ export default function Now() {
           <span className="tile-label">Work</span>
           <p>
             I&apos;m looking for my next role:{" "}
-            <strong>remote iOS work, at a small company with good energy</strong>{" "}
-            — the kind of team where people have passions outside work and love
+            <strong>remote iOS work, at a small company with good energy</strong>
+            , the kind of team where people have passions outside work and love
             sharing them, and where I can work across iOS engineering, design
             and product. I love travelling and meeting people around the world,
             so I&apos;m happily looking beyond Portugal&apos;s borders.
@@ -27,7 +27,7 @@ export default function Now() {
             Meanwhile I&apos;m building Modlr3D, learning to synthesize music
             on my iPad, slowly getting better at chess, picking up a racket
             sport, and tending the garden. The long-term dream? A farm designed
-            with permaculture, shared with good friends — a small community
+            with permaculture, shared with good friends: a small community
             that inspires people to grow their own.
           </p>
         </div>
@@ -40,7 +40,7 @@ export default function Now() {
             height={1080}
           />
           <figcaption className="tile-label">
-            Nature does it first, and better — a reminder from the Azores
+            Nature does it first, and better. A reminder from the Azores
           </figcaption>
         </figure>
       </div>

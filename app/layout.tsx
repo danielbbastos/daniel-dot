@@ -17,11 +17,11 @@ const plexMono = IBM_Plex_Mono({
 
 export const metadata: Metadata = {
   title: {
-    default: "Daniel Bastos — iOS developer",
+    default: "Daniel Bastos · iOS developer",
     template: "%s · Daniel Bastos",
   },
   description:
-    "Daniel Bastos — iOS developer from Portugal. I design and ship native apps for iPhone, iPad and Mac with Swift, SwiftUI, SwiftData and Metal.",
+    "Daniel Bastos, iOS developer from Portugal. I design and ship native apps for iPhone, iPad and Mac with Swift, SwiftUI, SwiftData and Metal.",
 };
 
 export default function RootLayout({

@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import Link from "next/link";
 import CaseIndex from "@/components/CaseIndex";
 import DeviceFrame, { type Shot } from "@/components/DeviceFrame";
+import ShotFan from "@/components/ShotFan";
 
 type Section = {
   id: string;
@@ -14,10 +15,12 @@ type Section = {
 type Props = {
   theme: "soapwiz" | "modlr";
   name: string;
-  badge: string;
+  badge?: string;
   tagline: string;
-  cta: { href: string; label: string };
+  cta: { href: string; label: string; appStore?: boolean };
   shots: Shot[];
+  /** Show the shots as a cycling fan instead of side by side. */
+  fan?: boolean;
   facts: { label: string; value: string }[];
   sections: Section[];
   next: { href: string; name: string };
@@ -43,6 +46,21 @@ export function CasePoints({
   );
 }
 
+function AppStoreGlyph() {
+  return (
+    <svg className="app-store-glyph" viewBox="0 0 24 24" aria-hidden="true">
+      <rect width="24" height="24" rx="5.5" fill="currentColor" />
+      <path
+        d="M13.6 6.2 8 16M10.4 6.2 16 16M6.2 13.6h8.4M15.4 13.6h2.4M6.6 17.6l.9-1.6"
+        stroke="#fff"
+        strokeWidth="1.6"
+        strokeLinecap="round"
+        fill="none"
+      />
+    </svg>
+  );
+}
+
 export default function CaseStudy({
   theme,
   name,
@@ -50,6 +68,7 @@ export default function CaseStudy({
   tagline,
   cta,
   shots,
+  fan,
   facts,
   sections,
   next,
@@ -64,18 +83,23 @@ export default function CaseStudy({
           <Link className="back-link" href="/work">
             ← all work
           </Link>
-          <span className="badge">{badge}</span>
+          {badge && <span className="badge">{badge}</span>}
           <h1>{name}</h1>
           <p>{tagline}</p>
           <a className="case-cta" href={cta.href}>
+            {cta.appStore && <AppStoreGlyph />}
             {cta.label}
           </a>
         </div>
-        <div className="case-shots">
-          {shots.map((shot) => (
-            <DeviceFrame key={shot.alt} {...shot} />
-          ))}
-        </div>
+        {fan ? (
+          <ShotFan shots={shots} />
+        ) : (
+          <div className="case-shots">
+            {shots.map((shot) => (
+              <DeviceFrame key={shot.alt} {...shot} />
+            ))}
+          </div>
+        )}
       </header>
 
       <dl className="case-facts reveal">

@@ -26,6 +26,14 @@ const FEATURES = [
 
 const DECISIONS = [
   {
+    title: "Simple on purpose",
+    text: "Easy to start and easy to keep using. Everything the other soap apps do, without the bloat or the flashy extras. It just works.",
+  },
+  {
+    title: "Private by design",
+    text: "SoapWiz collects no data. Everything stays on your devices and syncs through your own iCloud, and recipe import runs on-device.",
+  },
+  {
     title: "Snapshots over live links",
     text: "A batch records what it consumed, so history stays true when recipes or prices change later.",
   },
@@ -61,24 +69,40 @@ export default function SoapWiz() {
     <CaseStudy
       theme="soapwiz"
       name="SoapWiz"
-      badge="Live on the App Store"
       tagline="An app for artisan soap makers: ingredient inventory, recipes with automatic lye calculation, and production batches with real costs."
-      cta={{ href: SOAPWIZ_APP_STORE_URL, label: "Download on the App Store" }}
+      cta={{ href: SOAPWIZ_APP_STORE_URL, label: "Download on the App Store", appStore: true }}
+      fan
       shots={[
         {
-          src: "/images/soapwiz/inventory.png",
-          alt: "SoapWiz inventory screen listing soap-making ingredients and stock",
+          src: "/images/soapwiz/home.jpg",
+          alt: "Home: low-stock ingredients, curing batches and recipes you can make",
         },
         {
-          src: "/images/soapwiz/recipe-detail.png",
-          alt: "SoapWiz recipe screen with oil percentages and the calculated lye and water",
+          src: "/images/soapwiz/recipe.jpg",
+          alt: "Recipe: a photo of the soap, its oils and fragrance",
+        },
+        {
+          src: "/images/soapwiz/inventory.jpg",
+          alt: "Inventory: ingredients with stock levels, search and filters",
+        },
+        {
+          src: "/images/soapwiz/properties.jpg",
+          alt: "Soap properties: hardness, cleansing and conditioning against their ideal ranges",
+        },
+        {
+          src: "/images/soapwiz/batch.jpg",
+          alt: "Batch: cost, cure time and the date it's ready",
+        },
+        {
+          src: "/images/soapwiz/import.jpg",
+          alt: "Import: paste a recipe and it's read on-device",
         },
       ]}
       facts={[
         { label: "Role", value: "Design & engineering, solo" },
-        { label: "Platform", value: "iPhone, iPad · iOS 18+" },
+        { label: "Platform", value: "iPhone, iPad, Mac (soon) · iOS 18+" },
         { label: "Stack", value: "Swift, SwiftUI, SwiftData" },
-        { label: "Dependencies", value: "None — Apple frameworks only" },
+        { label: "Dependencies", value: "None, Apple frameworks only" },
       ]}
       sections={[
         {
