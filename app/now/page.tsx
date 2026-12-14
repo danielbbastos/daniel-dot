@@ -40,7 +40,8 @@ export default function Now() {
             height={1080}
           />
           <figcaption className="tile-label">
-            Nature does it first, and better. A reminder from the Azores
+            Observation is always the start. Then recognize and understand the
+            patterns, implement and improve. Nature is the best teacher.
           </figcaption>
         </figure>
       </div>
