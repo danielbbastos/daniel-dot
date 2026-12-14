@@ -68,12 +68,7 @@ export default function Work() {
       </h2>
 
       <div className="cards projects">
-        <a
-          className="card card-1 reveal"
-          href="https://github.com/danielbbastos/soapwiz"
-          target="_blank"
-          rel="noreferrer"
-        >
+        <article className="card card-1 reveal">
           <span className="card-emoji" aria-hidden="true">
             🧼
           </span>
@@ -83,8 +78,7 @@ export default function Work() {
             every app lacking in interface and features, and built the one
             I wished existed. Publishing soon.
           </p>
-          <span className="card-link">peek at the code →</span>
-        </a>
+        </article>
         <a
           className="card card-2 reveal"
           href="https://floresta-autoctone.pt"
