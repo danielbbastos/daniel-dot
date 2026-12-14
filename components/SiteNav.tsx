@@ -33,9 +33,13 @@ export default function SiteNav() {
               </Link>
             );
           })}
-          <a className="nav-cv" href="/cv.pdf" download="daniel-bastos-cv.pdf">
+          <Link
+            className="nav-cv"
+            href="/cv"
+            aria-current={pathname === "/cv" ? "page" : undefined}
+          >
             CV
-          </a>
+          </Link>
         </div>
       </nav>
     </header>

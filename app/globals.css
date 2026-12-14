@@ -555,6 +555,43 @@ a.tile-soapwiz:hover, a.tile-modlr:hover { color: #fff; border-color: #fff; }
 .socials a { color: var(--ink); font-weight: 500; }
 .socials a:hover { color: var(--accent); }
 
+/* ================= cv ================= */
+
+.cv-page-head { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; }
+.cv-page-head .button { padding: 0.625rem 1.125rem; font-size: 0.9375rem; }
+
+.cv { display: flex; flex-direction: column; gap: 1.25rem; }
+.cv .tile { padding: 2.25rem; gap: 1.25rem; }
+
+.cv-intro h2 { font-size: 2rem; letter-spacing: -0.025em; }
+.cv-role-line { font-family: var(--font-mono), ui-monospace, monospace; color: var(--accent); margin-top: 0.375rem; }
+.cv .tile.cv-intro > p { font-size: 1.0625rem; max-width: 46rem; }
+
+.cv-role { display: flex; flex-direction: column; gap: 0.5rem; }
+.cv-role-head { display: flex; justify-content: space-between; align-items: baseline; gap: 0.5rem 1.5rem; flex-wrap: wrap; }
+.cv-role h3 { font-size: 1.0625rem; font-weight: 600; }
+.cv-where { font-weight: 400; color: var(--ink-soft); }
+.cv-dates { font-family: var(--font-mono), ui-monospace, monospace; font-size: 0.8125rem; color: var(--ink-soft); white-space: nowrap; }
+.cv-role ul { padding-left: 1.125rem; display: flex; flex-direction: column; gap: 0.375rem; }
+.cv-role li, .cv-role p, .cv-rows dd { font-size: 0.9375rem; line-height: 1.55; color: var(--ink-body); }
+.cv-role li::marker { color: var(--accent); }
+.cv-role code { font-family: var(--font-mono), ui-monospace, monospace; font-size: 0.85em; }
+.cv a { color: var(--accent); }
+.cv a:hover { color: var(--accent-hover); }
+.cv b { color: var(--ink); font-weight: 600; }
+
+.cv-nested { display: flex; flex-direction: column; gap: 1.25rem; padding-left: 1.25rem; border-left: 2px solid var(--line); }
+
+.cv-rows { display: flex; flex-direction: column; gap: 0.875rem; }
+.cv-rows > div { display: grid; grid-template-columns: 9rem minmax(0, 1fr); gap: 1.5rem; }
+.cv-rows dt { font-family: var(--font-mono), ui-monospace, monospace; font-size: 0.8125rem; color: var(--ink-soft); padding-top: 0.125rem; }
+
+@media (max-width: 40rem) {
+  .cv .tile { padding: 1.5rem; }
+  .cv-rows > div { grid-template-columns: minmax(0, 1fr); gap: 0.25rem; }
+  .cv-nested { padding-left: 1rem; }
+}
+
 /* ================= footer ================= */
 
 .site-footer {
