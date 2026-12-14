@@ -11,7 +11,7 @@ export default function Work() {
       <div className="work-grid">
         <Link className="tile tile-soapwiz reveal" href="/work/soapwiz">
           <span className="badge">Live on the App Store</span>
-          <h2>Soapwiz</h2>
+          <h2>SoapWiz</h2>
           <p>Inventory, lye-calculating recipes and costed batches for soap makers. SwiftUI and SwiftData.</p>
           <span className="tile-more">Case study →</span>
         </Link>

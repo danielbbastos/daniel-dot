@@ -8,7 +8,7 @@ const TIMELINE = [
   {
     when: "Now",
     title: "Building my own apps",
-    text: "Soapwiz, now on the App Store, and Modlr3D, an open-source CAD app for iPad, iPhone and Mac. Plus Autóctone, a scrollytelling site about Portugal's wildfires.",
+    text: "SoapWiz, now on the App Store, and Modlr3D, an open-source CAD app for iPad, iPhone and Mac. Plus Autóctone, a scrollytelling site about Portugal's wildfires.",
   },
   {
     when: "The reset",
@@ -41,7 +41,7 @@ export default function About() {
         <div className="tile about-photo reveal">
           <Image
             src="/images/daniel-portrait.jpg"
-            alt="Daniel smiling above a valley of terraced rice fields"
+            alt="Watercolour portrait of Daniel smiling, in round glasses"
             width={830}
             height={830}
             priority
@@ -50,14 +50,13 @@ export default function About() {
 
         <div className="tile about-story reveal">
           <p>
-            I&apos;m a product-minded iOS developer who designs what he
-            builds. I&apos;ve been shipping software since 2017: backend
-            first, then years of web interfaces, and now native apps for
-            iPhone, iPad and Mac in Swift and SwiftUI.
+            Hi, I&apos;m Daniel. I design and build native apps for iPhone,
+            iPad and Mac. I&apos;ve been shipping software since 2017: backend
+            first, then years of web interfaces, and now SwiftUI.
           </p>
           <p>
             Right now I&apos;m building my own apps.{" "}
-            <Link href="/work/soapwiz">Soapwiz</Link> is live on the App
+            <Link href="/work/soapwiz">SoapWiz</Link> is live on the App
             Store: inventory, recipes and costed batches for soap makers,
             designed and engineered end to end.{" "}
             <Link href="/work/modlr3d">Modlr3D</Link> is an open-source CAD

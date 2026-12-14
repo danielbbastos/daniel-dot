@@ -9,7 +9,7 @@ export default function Home() {
         <Image
           className="portrait"
           src="/images/daniel-portrait.jpg"
-          alt="Daniel smiling above a valley of terraced rice fields"
+          alt="Watercolour portrait of Daniel smiling, in round glasses"
           width={144}
           height={144}
           priority
@@ -18,9 +18,11 @@ export default function Home() {
           <h1>Daniel Bastos</h1>
           <p className="hero-role">Mobile Developer, iOS</p>
           <p>
-            Product-minded iOS developer who designs what he builds. One app
-            live on the App Store, an open-source CAD app on the way, and a
-            soft spot for interfaces that feel good to touch.
+            Hi, I&apos;m Daniel. I design and build native apps for iPhone,
+            iPad and Mac. I&apos;ve been shipping software since 2017: backend
+            first, then years of web interfaces, and now SwiftUI. SoapWiz
+            helps soap makers and is live on the App Store; Modlr3D, an
+            open-source CAD app for makers, is on the way.
           </p>
         </div>
         <span className="tile-more">More about me →</span>
@@ -29,13 +31,13 @@ export default function Home() {
       <Link className="tile tile-soapwiz bento-soapwiz reveal" href="/work/soapwiz">
         <div className="tile-text">
           <span className="badge">Live on the App Store</span>
-          <h2>Soapwiz</h2>
+          <h2>SoapWiz</h2>
           <p>Inventory, lye-calculating recipes and costed batches for soap makers.</p>
           <span className="tile-more">Case study →</span>
         </div>
         <DeviceFrame
           src="/images/soapwiz/inventory.png"
-          alt="Soapwiz inventory screen listing soap-making ingredients and stock"
+          alt="SoapWiz inventory screen listing soap-making ingredients and stock"
         />
       </Link>
 

@@ -187,7 +187,7 @@ a.tile-soapwiz:hover, a.tile-modlr:hover { color: #fff; border-color: #fff; }
   place-items: center;
   overflow: hidden;
   border-radius: 2.0625rem;
-  /* the Soapwiz screenshots are 590×1279 */
+  /* the SoapWiz screenshots are 590×1279 */
   aspect-ratio: 590 / 1279;
   background: var(--surface);
   color: var(--ink-soft);
@@ -452,7 +452,6 @@ a.tile-soapwiz:hover, a.tile-modlr:hover { color: #fff; border-color: #fff; }
 .about-grid .tile p { font-size: 1.0625rem; line-height: 1.7; }
 
 .about-grid .about-photo { align-items: center; justify-content: center; }
-/* the portrait file is a circle on a light square, so the crop hides its corners */
 .about-photo img { width: 100%; max-width: 16rem; height: auto; border-radius: 50%; display: block; }
 
 .stickers { display: flex; flex-wrap: wrap; gap: 0.5rem; list-style: none; margin: 0; padding: 0; }
