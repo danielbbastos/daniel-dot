@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { LOCKTONE_CREDIT_URL } from "@/lib/links";
 
 export const metadata: Metadata = { title: "Work" };
 
@@ -12,7 +11,7 @@ export default function Work() {
       <div className="work-grid">
         <Link className="tile tile-soapwiz reveal" href="/work/soapwiz">
           <span className="badge">Live on the App Store</span>
-          <h2>Soapwiz</h2>
+          <h2>SoapWiz</h2>
           <p>Inventory, lye-calculating recipes and costed batches for soap makers. SwiftUI and SwiftData.</p>
           <span className="tile-more">Case study →</span>
         </Link>
@@ -29,7 +28,7 @@ export default function Work() {
           <h2>Locktone</h2>
           <p>
             Spotify and Apple Music controls on the Mac Lock Screen, in Liquid
-            Glass. Built on work by <a href={LOCKTONE_CREDIT_URL}>aNasiusA</a>.
+            Glass.
           </p>
         </div>
 

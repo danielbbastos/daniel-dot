@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Daniel Bastos — iOS Developer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #111827;
+    --body: #374151;
+    --soft: #6b7280;
+    --line: #e5e7eb;
+    --accent: #0f766e;
+  }
+  @page { size: A4; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body {
+    width: 210mm;
+    padding: 11mm 15mm 9mm;
+    font: 8.5pt/1.36 Inter, system-ui, sans-serif;
+    color: var(--body);
+  }
+  a { color: inherit; text-decoration: none; }
+  .mono { font-family: "IBM Plex Mono", ui-monospace, monospace; }
+
+  header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    padding-bottom: 3.5mm;
+    border-bottom: 1.5pt solid var(--ink);
+  }
+  h1 { font-size: 23pt; line-height: 1; font-weight: 700; color: var(--ink); letter-spacing: -0.02em; }
+  h1 span { color: var(--accent); }
+  .role { margin-top: 1.6mm; font-size: 10.5pt; font-weight: 500; color: var(--accent); }
+  .role small { font-size: 8.6pt; font-weight: 400; color: var(--soft); }
+  .contact { text-align: right; font-size: 8pt; line-height: 1.55; color: var(--soft); }
+
+  section { margin-top: 3.2mm; }
+  h2 {
+    font: 500 7.6pt/1 "IBM Plex Mono", monospace;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 2mm;
+  }
+  p + p { margin-top: 1.2mm; }
+
+  .job { margin-top: 2.6mm; }
+  .job:first-of-type { margin-top: 0; }
+  .job-head { display: flex; justify-content: space-between; align-items: baseline; gap: 4mm; }
+  h3 { font-size: 9.4pt; font-weight: 600; color: var(--ink); }
+  h3 small { font-weight: 400; font-size: 8.6pt; color: var(--soft); }
+  .dates { font: 400 7.8pt/1 "IBM Plex Mono", monospace; color: var(--soft); white-space: nowrap; }
+  .sub { margin-top: 1.8mm; padding-left: 3mm; border-left: 1.5pt solid var(--line); }
+  .sub h3 { font-size: 9.1pt; }
+
+  ul { margin-top: 0.8mm; padding-left: 3.6mm; }
+  li { margin-top: 0.45mm; }
+  li::marker { color: var(--accent); }
+  .one-line { margin-top: 0.6mm; }
+
+  .rows { display: grid; grid-template-columns: 22mm 1fr; row-gap: 1mm; }
+  .rows dt { font-weight: 600; color: var(--ink); }
+</style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Daniel Bastos<span>.</span></h1>
+      <p class="role">iOS Developer <small>· Porto, Portugal — open to remote</small></p>
+    </div>
+    <div class="contact">
+      <a href="https://danbastos.dev">danbastos.dev</a><br>
+      <a href="mailto:danielbastos.work@gmail.com">danielbastos.work@gmail.com</a><br>
+      <a href="https://github.com/danielbbastos">github.com/danielbbastos</a><br>
+      <a href="https://www.linkedin.com/in/daniel-bbastos">linkedin.com/in/daniel-bbastos</a>
+    </div>
+  </header>
+
+  <section>
+    <h2>Profile</h2>
+    <p>iOS developer building native apps in Swift and SwiftUI. I shipped SoapWiz to the App Store and build Modlr3D, an open-source CAD app for iPad, iPhone and Mac with its own Metal renderer. Before that, five years shipping web interfaces in small teams across engineering, design and product. I'm also an IPMA-certified project manager, so I plan, scope and communicate the work as well as build it. I care about fluid, accessible interfaces and well-tested code that's easy to change.</p>
+  </section>
+
+  <section>
+    <h2>Experience</h2>
+
+    <div class="job">
+      <div class="job-head"><h3>Independent iOS Developer</h3><span class="dates">2024 – present</span></div>
+
+      <div class="sub">
+        <div class="job-head">
+          <h3>SoapWiz <small>— native iOS app · <a href="https://apps.apple.com/us/app/soapwiz/id6815184116">on the App Store</a></small></h3>
+          <span class="dates">May 2026 – present</span>
+        </div>
+        <ul>
+          <li>Inventory, recipes and production for soap makers on iPhone and iPad: iOS 18+, Liquid Glass, no dependencies.</li>
+          <li>Swift Concurrency throughout (main-actor default isolation, async/await, actors); MVVM with <span class="mono">@Observable</span> view models; SwiftData with CloudKit sync; recipe import from photos with on-device Foundation Models and Vision.</li>
+          <li>Thorough Swift Testing coverage on in-memory SwiftData stores, covering soap chemistry, FIFO stock deduction, batch costing, sync health and backup/restore.</li>
+          <li>Run like a team product: Linear tickets, reviewed pull requests, GitHub Actions CI (xcodebuild tests, SwiftLint <span class="mono">--strict</span>).</li>
+        </ul>
+      </div>
+
+      <div class="sub">
+        <div class="job-head">
+          <h3>Modlr3D <small>— open-source CAD app · <a href="https://github.com/danielbbastos/modlr3d">github.com/danielbbastos/modlr3d</a></small></h3>
+          <span class="dates">Jul 2026 – present</span>
+        </div>
+        <ul>
+          <li>Direct-modeling CAD for iPad, iPhone and Mac in SwiftUI: parametric history, a 2D constraint solver, STEP/IGES exchange as exact solids, USDZ with AR preview.</li>
+          <li>Custom Metal renderer; OpenCASCADE (C++ via Objective-C++) for exact solids, Euclid for meshes.</li>
+          <li>Built-in assistant (Claude, ChatGPT or Gemini, user's own key) plus a Mac MCP server; localized in 7 languages.</li>
+        </ul>
+      </div>
+
+      <div class="sub">
+        <h3>Other projects</h3>
+        <ul>
+          <li><b>Locktone</b> — Mac Lock Screen player for Spotify and Apple Music (AppKit).</li>
+          <li><b>Autóctone</b> (ongoing) — scrollytelling site about Portugal's wildfire crisis (Next.js, TypeScript) · floresta-autoctone.pt</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="job">
+      <div class="job-head"><h3>Career break</h3><span class="dates">Jul 2023 – 2024</span></div>
+      <p class="one-line">After a layoff at Amyris: permaculture certification, volunteering, then retrained in iOS.</p>
+    </div>
+
+    <div class="job">
+      <div class="job-head"><h3>Web Developer <small>— Amyris Bio Products Portugal</small></h3><span class="dates">Jun 2022 – Jul 2023</span></div>
+      <ul>
+        <li>Built e-commerce storefronts for the group's six consumer brands with React, Shopify and server-side rendering.</li>
+        <li>Primary developer on the flagship brand's store, within a distributed, US-based team.</li>
+      </ul>
+    </div>
+
+    <div class="job">
+      <div class="job-head"><h3>Frontend Developer &amp; Co-designer <small>— Effizency / Caixa Mágica Software</small></h3><span class="dates">Feb 2020 – Jun 2022</span></div>
+      <ul>
+        <li>Built SaaS apps for energy solutions (B2B and B2C) with React frontends and Node.js APIs on a 10–15 person team; helped build the GitLab CI/CD pipeline.</li>
+        <li>Doubled as the team's designer: shaped components, layouts and the product's visual language.</li>
+      </ul>
+    </div>
+
+    <div class="job">
+      <div class="job-head"><h3>Systems Analyst <small>— Retail Consult · Oracle Retail backends (PL/SQL, Java) for a client in Uruguay</small></h3><span class="dates">Oct 2018 – Feb 2020</span></div>
+    </div>
+
+    <div class="job">
+      <div class="job-head"><h3>Full-stack Developer <small>— Honeyboom LLP · company website solo (Rails, PHP, WordPress)</small></h3><span class="dates">Dec 2017 – Oct 2018</span></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Skills</h2>
+    <dl class="rows">
+      <dt>iOS</dt><dd>Swift · SwiftUI · Swift Concurrency · SwiftData · CloudKit · Swift Testing · Metal · Vision · Foundation Models · Swift Charts · UIKit &amp; AppKit interop · C++ interop · String Catalogs · Xcode</dd>
+      <dt>Project mgmt</dt><dd>IPMA Level D certified · planning &amp; scoping · risk management · stakeholder communication · Linear</dd>
+      <dt>Engineering</dt><dd>Git · CI/CD (GitHub Actions, GitLab) · code review · SwiftLint · UI design · TypeScript · React · Next.js · Node.js</dd>
+    </dl>
+  </section>
+
+  <section>
+    <h2>Education &amp; certification</h2>
+    <dl class="rows">
+      <dt>2013 – 2018</dt><dd><b>Licentiate in Computer Engineering Sciences</b> — Faculty of Science, University of Porto (FCUP)</dd>
+      <dt>2023</dt><dd><b>Certified Project Management Associate, IPMA Level D</b> — APOGEP, Portugal's IPMA member</dd>
+      <dt>2024</dt><dd><b>iOS development</b> — Stanford CS193p, Developing Apps for iOS · Hacking with Swift, 100 Days of SwiftUI</dd>
+      <dt>2024</dt><dd><b>Permaculture Design Certificate</b> — Aldeia do Vale</dd>
+    </dl>
+  </section>
+
+  <section>
+    <h2>Languages &amp; beyond work</h2>
+    <dl class="rows">
+      <dt>Languages</dt><dd>Portuguese — native · English — fluent (C1) · Spanish — fluent (C1) · Japanese — learning</dd>
+      <dt>Beyond work</dt><dd>Permaculture designer with a garden of my own · chess · analog photography · European Youth Parliament</dd>
+    </dl>
+  </section>
+</body>
+</html>

@@ -110,7 +110,7 @@ export default function Modlr3D() {
           ),
         },
       ]}
-      next={{ href: "/work/soapwiz", name: "Soapwiz" }}
+      next={{ href: "/work/soapwiz", name: "SoapWiz" }}
       footnote="Modlr3D is open source · the code is on GitHub"
     />
   );

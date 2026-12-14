@@ -4,9 +4,9 @@ import CodeSample, { type CodeLine } from "@/components/CodeSample";
 import { SOAPWIZ_APP_STORE_URL } from "@/lib/links";
 
 export const metadata: Metadata = {
-  title: "Soapwiz",
+  title: "SoapWiz",
   description:
-    "Soapwiz, an iOS app for artisan soap makers: inventory, recipes with automatic lye calculation and costed batches. Built with SwiftUI and SwiftData.",
+    "SoapWiz, an iOS app for artisan soap makers: inventory, recipes with automatic lye calculation and costed batches. Built with SwiftUI and SwiftData.",
 };
 
 const FEATURES = [
@@ -56,22 +56,22 @@ const LYE_CODE: CodeLine[] = [
   [["let", "keyword"], " lye = weight * sap * factor / (lyePurity / ", ["100", "number"], ")"],
 ];
 
-export default function Soapwiz() {
+export default function SoapWiz() {
   return (
     <CaseStudy
       theme="soapwiz"
-      name="Soapwiz"
+      name="SoapWiz"
       badge="Live on the App Store"
       tagline="An app for artisan soap makers: ingredient inventory, recipes with automatic lye calculation, and production batches with real costs."
       cta={{ href: SOAPWIZ_APP_STORE_URL, label: "Download on the App Store" }}
       shots={[
         {
           src: "/images/soapwiz/inventory.png",
-          alt: "Soapwiz inventory screen listing soap-making ingredients and stock",
+          alt: "SoapWiz inventory screen listing soap-making ingredients and stock",
         },
         {
           src: "/images/soapwiz/recipe-detail.png",
-          alt: "Soapwiz recipe screen with oil percentages and the calculated lye and water",
+          alt: "SoapWiz recipe screen with oil percentages and the calculated lye and water",
         },
       ]}
       facts={[
@@ -122,7 +122,7 @@ export default function Soapwiz() {
         },
       ]}
       next={{ href: "/work/modlr3d", name: "Modlr3D" }}
-      footnote="Soapwiz source is private · available on request"
+      footnote="SoapWiz source is private · available on request"
     />
   );
 }
