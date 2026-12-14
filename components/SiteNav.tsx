@@ -33,7 +33,7 @@ export default function SiteNav() {
               </Link>
             );
           })}
-          <a className="nav-cv" href="/cv.pdf" download>
+          <a className="nav-cv" href="/cv.pdf" download="daniel-bastos-cv.pdf">
             CV
           </a>
         </div>
