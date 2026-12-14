@@ -13,17 +13,17 @@ const TIMELINE = [
   {
     when: "The reset",
     title: "Permaculture & grounding",
-    text: "After a mass layoff and some personal storms, I stepped back to rest and reconnect with nature. I took a permaculture design course, got certified, volunteered — and came back to code with fresh eyes and more energy than I'd had in years.",
+    text: "After a mass layoff and some personal storms, I stepped back to rest and reconnect with nature. I took a permaculture design course, got certified, volunteered, and came back to code with fresh eyes and more energy than I'd had in years.",
   },
   {
     when: "US company",
     title: "Frontend developer",
-    text: "Built websites for the group's portfolio of brands with React, Shopify and server-side rendering. The best team I've worked with — open-minded, proactive, funny people where everyone brought ideas to the table.",
+    text: "Built websites for the group's portfolio of brands with React, Shopify and server-side rendering. The best team I've worked with: open-minded, proactive, funny people where everyone brought ideas to the table.",
   },
   {
     when: "PT startup",
     title: "Frontend developer & co-designer",
-    text: "Joined a small team, fell in love with building interfaces, and doubled as the designer — shaping components, layouts and the product's visual language.",
+    text: "Joined a small team, fell in love with building interfaces, and doubled as the designer, shaping components, layouts and the product's visual language.",
   },
   {
     when: "Where it started",
@@ -50,19 +50,22 @@ export default function About() {
 
         <div className="tile about-story reveal">
           <p>
-            Hi, I&apos;m Daniel. I design and build native apps for iPhone,
-            iPad and Mac. I&apos;ve been shipping software since 2017: backend
+            I&apos;m Daniel. I design and build native apps for iPhone, iPad
+            and Mac. I&apos;ve been shipping software since 2017: backend
             first, then years of web interfaces, and now SwiftUI.
           </p>
           <p>
-            Right now I&apos;m building my own apps.{" "}
+            Right now I&apos;m building my own apps.
+            <br />
             <Link href="/work/soapwiz">SoapWiz</Link> is live on the App
             Store: inventory, recipes and costed batches for soap makers,
-            designed and engineered end to end.{" "}
+            designed and engineered end to end.
+            <br />
             <Link href="/work/modlr3d">Modlr3D</Link> is an open-source CAD
-            app with its own Metal renderer and a built-in AI assistant. I run
-            both like team products: tickets, reviewed pull requests, CI on
-            every change. I work AI-first, with coding agents in my daily
+            app with its own Metal renderer and a built-in AI assistant.
+            <br />
+            I run both like team products: tickets, reviewed pull requests, CI
+            on every change. I work AI-first, with coding agents in my daily
             loop.
           </p>
           <p>
@@ -74,9 +77,13 @@ export default function About() {
             fits best.
           </p>
           <p>
-            I love turning a problem around until I find the angle nobody
-            tried. I&apos;m looking for a small, curious team that ships things
-            people actually use. Remote, from Porto.
+            I enjoy a good challenge: digging in until I understand it, then
+            sharing what I learned. The best part of the work is the people:
+            knowing who I&apos;m building with, and who I&apos;m building for.
+            Connection is key! I&apos;m looking for a small, curious team that
+            ships things people actually use.
+            <br />
+            Remote, from Portugal.
           </p>
           <p className="about-signoff">
             Calm, curious, positive energy. I&apos;d rather ask one more
@@ -88,16 +95,21 @@ export default function About() {
           <span className="tile-label">Off screen</span>
           <p>
             Certified permaculture designer with a garden right next to my
-            granddad&apos;s farm. I play chess, make 80s-flavoured music on a
-            synth, practice yoga, and run a tiny book club with my girlfriend
-            and friends.
+            granddad&apos;s farm. I play chess, read books, play videogames and
+            board games, practice yoga and go to the gym, and run a tiny book
+            club with my girlfriend and friends. I love taking walks in the
+            park, and feeling the world&apos;s beauty by being in touch with
+            Nature when possible.
           </p>
           <ul className="stickers" aria-label="Things I love">
             <li>permaculture</li>
             <li>chess</li>
-            <li>80s synths</li>
+            <li>puzzles</li>
+            <li>books</li>
+            <li>games</li>
             <li>yoga</li>
-            <li>book club</li>
+            <li>gym</li>
+            <li>nature walks</li>
           </ul>
         </div>
       </div>

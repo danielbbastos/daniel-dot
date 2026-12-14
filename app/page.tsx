@@ -42,7 +42,7 @@ export default function Home() {
           </div>
         </div>
         <DeviceFrame
-          src="/images/soapwiz/home.png"
+          src="/images/soapwiz/home.jpg"
           alt="SoapWiz home screen with low-stock ingredients, curing batches and recipes you can make"
         />
       </Link>
@@ -74,7 +74,7 @@ export default function Home() {
 
       <div className="tile bento-small reveal">
         <span className="tile-label">Off screen</span>
-        <p>Permaculture garden, chess, 80s synths, yoga.</p>
+        <p>Permaculture garden, chess, books, games, yoga, nature walks.</p>
       </div>
     </div>
   );
