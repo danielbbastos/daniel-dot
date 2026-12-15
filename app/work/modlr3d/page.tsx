@@ -28,6 +28,33 @@ const FEATURES = [
   },
 ];
 
+const SPEEDUPS = [
+  {
+    title: "Never blocks the UI",
+    text: "Kernel work runs off the main thread, so letting go of a drag or committing an edit no longer freezes the app.",
+  },
+  {
+    title: "Fluid drags",
+    text: "Previews are approximate while you drag and exact the moment you stop, so dragging stays smooth on heavy parts.",
+  },
+  {
+    title: "Re-mesh only what changed",
+    text: "Faces an edit didn’t touch keep their meshes; only the new ones are tessellated again.",
+  },
+  {
+    title: "Real edges",
+    text: "A hole’s rim is picked as one B-rep edge, not hundreds of mesh segments.",
+  },
+  {
+    title: "Leaner booleans",
+    text: "Several tools are cut in one pass, and large booleans spread across the device’s cores.",
+  },
+  {
+    title: "Meshes on demand",
+    text: "The Euclid mesh is built only when an operation needs it, which made commits far quicker.",
+  },
+];
+
 const PROVIDER_CODE: CodeLine[] = [
   [["nonisolated enum", "keyword"], " ", ["AssistantProvider", "type"], ": ", ["String", "type"], ", ", ["CaseIterable", "type"], ", ", ["Identifiable", "type"], ", ", ["Sendable", "type"], " {"],
   ["    ", ["case", "keyword"], " anthropic, openai, google"],
@@ -40,6 +67,46 @@ const PROVIDER_CODE: CodeLine[] = [
   ["        ", ["case", "keyword"], " .google: ", ["return", "keyword"], " ", ['"Gemini"', "string"]],
   ["        }"],
   ["    }"],
+  ["}"],
+];
+
+const GUARD_CODE: CodeLine[] = [
+  [["// A C++ catch can't see a SIGSEGV. OCC_CATCH_SIGNALS turns the fault", "comment"]],
+  [["// into a Standard_Failure, so the operation is refused and the body", "comment"]],
+  [["// is left as it was.", "comment"]],
+  [["#define", "keyword"], " M3D_GUARDED(statusObj, what, ...) \\"],
+  ["    ", ["do", "keyword"], " { \\"],
+  ["        ", ["M3DSignalScope", "type"], " _signalScope; \\"],
+  ["        ", ["try", "keyword"], " { \\"],
+  ["            OCC_CATCH_SIGNALS \\"],
+  ["            __VA_ARGS__; \\"],
+  ["        } ", ["catch", "keyword"], " (", ["Standard_Failure", "type"], " &_failure) { \\"],
+  ["            M3DSetStatus(statusObj, OCCTOpCodeKernelRefused, \\"],
+  ["                M3DCrashMessage(what, _failure.GetMessageString())); \\"],
+  ["            ", ["return", "keyword"], " ", ["nil", "keyword"], "; \\"],
+  ["        } \\"],
+  ["    } ", ["while", "keyword"], " (", ["0", "number"], ")"],
+  [],
+  ["M3D_GUARDED(status, ", ['"fillet"', "string"], ", mk.Build(progress->Start()));"],
+];
+
+const THICK_LINE_CODE: CodeLine[] = [
+  [["/// Metal's line primitive is always one pixel wide, so each sketch", "comment"]],
+  [["/// segment is drawn as a screen-space quad: six vertices per segment.", "comment"]],
+  [["vertex", "keyword"], " ", ["UnlitOut", "type"], " vertex_thickLine(", ["uint", "type"], " vid [[vertex_id]], ", ["/* buffers */", "comment"], ") {"],
+  ["    ", ["uint", "type"], " segment = vid / ", ["6u", "number"], ";"],
+  ["    ", ["float2", "type"], " pick = layout[vid % ", ["6u", "number"], "];  ", ["// which end, which side", "comment"]],
+  ["    ", ["// … both endpoints to clip space and screen space …", "comment"]],
+  ["    ", ["float2", "type"], " dir = len > ", ["1e-6", "number"], " ? delta / len : ", ["float2", "type"], "(", ["1.0", "number"], ", ", ["0.0", "number"], ");"],
+  ["    ", ["float2", "type"], " normal = ", ["float2", "type"], "(-dir.y, dir.x);"],
+  [],
+  ["    ", ["float4", "type"], " clip = pick.x > ", ["0.5", "number"], " ? clipB : clipA;"],
+  ["    ", ["// Offset by half the stroke width, from pixels to clip units.", "comment"]],
+  ["    ", ["float2", "type"], " offset = normal * pick.y * max(body.lineHalfWidthPx, ", ["0.5", "number"], ");"],
+  ["    clip.xy += offset / viewport * clip.w;"],
+  ["    ", ["// A sketch on a face is coplanar with it: bias it further forward.", "comment"]],
+  ["    clip.z -= frame.edgeDepthBiasNDC * ", ["12.0", "number"], " * clip.w;"],
+  ["    ", ["// …", "comment"]],
   ["}"],
 ];
 
@@ -62,39 +129,57 @@ export default function Modlr3D() {
         {
           id: "overview",
           label: "Overview",
-          title: "What it is",
           body: (
             <p>
-              A full CAD modeller that runs on the iPad in your hands: sketch,
-              pull it into a solid, refine it, and export a part that is ready
-              to print or to hand to another CAD tool. It is free and open
-              source.
+              A full CAD modeller for iPad, iPhone and Mac. Sketch on any plane
+              or face, pull it into a solid, then fillet, shell, pattern or
+              split it. Make 2D drawings with dimensions, and export a part that
+              is ready to print or to open in another CAD tool. Two sample
+              designs ship with it to start from.
             </p>
           ),
         },
         {
           id: "features",
           label: "Features",
-          title: "What it does",
           body: <CasePoints items={FEATURES} columns={2} />,
         },
         {
           id: "build",
           label: "Build",
-          title: "How it’s built",
           body: (
-            <p>
-              SwiftUI over a custom Metal renderer, with two geometry kernels
-              side by side: OpenCASCADE for exact B-rep solids, bridged from
-              C++, and the MIT-licensed Euclid mesh-CSG library. Every operation
-              is undoable.
-            </p>
+            <>
+              <p>
+                SwiftUI over a custom Metal renderer, with two geometry kernels.
+                OpenCASCADE, bridged from C++, keeps every solid as an exact
+                B-rep and is the source of truth: the mesh on screen and the
+                mesh the Euclid library cuts are both tessellated from it, so
+                what you see and what a boolean cuts never disagree. Euclid, an
+                MIT-licensed mesh-CSG library, stays alongside as the mesh path
+                and the fallback when OpenCASCADE can’t build a shape. Every
+                operation is undoable.
+              </p>
+              <p>
+                Making a desktop-class kernel feel quick on an iPad came down to
+                measuring first, then:
+              </p>
+              <CasePoints items={SPEEDUPS} columns={2} />
+              <CodeSample
+                file="OCCTBridge.mm"
+                lines={GUARD_CODE}
+                caption="OpenCASCADE can still crash deep inside a fillet. Every kernel call runs under this guard, which turns the crash into an error and leaves the part, and the unsaved document, as they were."
+              />
+              <CodeSample
+                file="Shaders.metal"
+                lines={THICK_LINE_CODE}
+                caption="Metal draws lines one pixel wide, a hairline on a Retina screen. Sketch strokes are widened on the GPU instead, from the same vertex buffer the line pipeline uses."
+              />
+            </>
           ),
         },
         {
           id: "assistant",
           label: "Assistant",
-          title: "Built-in assistant",
           body: (
             <>
               <p>
@@ -105,6 +190,7 @@ export default function Modlr3D() {
                 all of them. On the Mac, an opt-in MCP server lets Claude Desktop
                 or ChatGPT build parts with no key at all.
               </p>
+              <div className="case-demo">Demo coming soon</div>
               <CodeSample file="AssistantProvider.swift" lines={PROVIDER_CODE} />
             </>
           ),

@@ -3,10 +3,18 @@ type TokenKind = "keyword" | "type" | "string" | "number" | "comment";
 /** One line of code: plain text, or [text, kind] for a highlighted token. */
 export type CodeLine = (string | [string, TokenKind])[];
 
-export default function CodeSample({ file, lines }: { file: string; lines: CodeLine[] }) {
+export default function CodeSample({
+  file,
+  lines,
+  caption,
+}: {
+  file: string;
+  lines: CodeLine[];
+  caption?: string;
+}) {
   return (
     <figure className="code">
-      <figcaption>{file}</figcaption>
+      <div className="code-file">{file}</div>
       <pre>
         <code>
           {lines.map((line, i) => (
@@ -25,6 +33,7 @@ export default function CodeSample({ file, lines }: { file: string; lines: CodeL
           ))}
         </code>
       </pre>
+      {caption && <figcaption>{caption}</figcaption>}
     </figure>
   );
 }

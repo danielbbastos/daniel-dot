@@ -6,9 +6,8 @@ import ShotFan from "@/components/ShotFan";
 
 type Section = {
   id: string;
-  /** Short name for the side index. */
+  /** Heading, also used in the side index. */
   label: string;
-  title: string;
   body: ReactNode;
 };
 
@@ -116,11 +115,11 @@ export default function CaseStudy({
           items={sections.map(({ id, label }, i) => ({ id, label: `${number(i)} ${label}` }))}
         />
         <div className="case-content">
-          {sections.map(({ id, title, body }, i) => (
+          {sections.map(({ id, label, body }, i) => (
             <section key={id} id={id} className="case-section">
               <h2>
                 <span className="case-num">{number(i)}</span>
-                {title}
+                {label}
               </h2>
               {body}
             </section>
