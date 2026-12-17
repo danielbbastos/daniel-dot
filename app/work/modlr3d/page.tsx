@@ -13,18 +13,22 @@ const FEATURES = [
   {
     title: "Direct modeling",
     text: "Sketch on any plane or face, pull profiles into solids, push and pull faces with automatic booleans, drag edges to fillet.",
+    image: { src: "/images/modlr3d/pushpull.webp", alt: "Offsetting the top face of a flange coupling, with a live preview and the distance beside the arrow" },
   },
   {
     title: "Parametric history",
     text: "Every edit is recorded in an editable history; change an earlier step and the model rebuilds.",
+    image: { src: "/images/modlr3d/history.webp", alt: "The history panel listing the revolve, extrudes, fillet and chamfers behind the part" },
   },
   {
     title: "Sketching",
     text: "A 2D constraint solver with driving dimensions and live degree-of-freedom feedback.",
+    image: { src: "/images/modlr3d/sketch-keypad.webp", alt: "A bolt-circle sketch with a diameter being typed on the dimension keypad" },
   },
   {
     title: "Drawings & exchange",
     text: "2D drawings to PDF, SVG or DXF. STEP, IGES and FreeCAD as exact solids; STL, 3MF, OBJ and USDZ with AR preview.",
+    image: { src: "/images/modlr3d/drawing.webp", alt: "A drawing sheet with front, right, top and isometric views and a title block" },
   },
 ];
 
@@ -110,6 +114,20 @@ const THICK_LINE_CODE: CodeLine[] = [
   ["}"],
 ];
 
+const GEAR_PROMPT: CodeLine[] = [
+  ["In the open Modlr design, build a verified gear train (module 2, 20° involute, 0.1 mm backlash):"],
+  [],
+  ["* Spur gears: 20T and 30T, 10 mm thick, meshing. Six Ø10 lightening holes in the 30T web."],
+  ["* 90° drive: two 16T miter bevel gears. One sits on the 30T gear's shaft; the other stands upright on a horizontal shaft."],
+  ["* Every gear: Ø8.3 bore, raised hub with an M3 set-screw hole, 0.6 mm hub-edge chamfer."],
+  ["* Three Ø8 shafts with chamfered ends and a flat under each set screw."],
+  [],
+  ["Method:"],
+  ["- Cut teeth with a patterned gap cutter. Draw each flank as one spline through involute points, with arcs at the tip and root. Subtract at most 5 cutters at a time, and check that the volume drops by exactly that many gaps each time."],
+  ["- For the bevels, loft the cutter so it tapers toward the cone apex. Make the upright bevel by mirroring across the 45° plane, then rotate it half a tooth pitch."],
+  ["Finish: every touching pair must have a positive gap, and `check` must pass. Use brass spurs, copper bevels and steel shafts, then take an isometric screenshot."],
+];
+
 export default function Modlr3D() {
   return (
     <CaseStudy
@@ -118,7 +136,12 @@ export default function Modlr3D() {
       badge="Open source"
       tagline="A free direct-modeling CAD app for iPad, iPhone and Apple silicon Macs. No subscription, no account, no in-app purchases."
       cta={{ href: MODLR3D_REPO_URL, label: "View on GitHub" }}
-      shots={[{ alt: "Modlr3D modeling a part on iPad", tablet: true }]}
+      heroImage={{
+        src: "/images/modlr3d/hero-duo.webp",
+        alt: "Modlr3D on a MacBook in dark mode and an iPad in light mode, editing the same flange coupling",
+        width: 2400,
+        height: 1258,
+      }}
       facts={[
         { label: "Role", value: "Design & engineering" },
         { label: "Platform", value: "iPadOS, iOS, macOS" },
@@ -190,13 +213,30 @@ export default function Modlr3D() {
                 all of them. On the Mac, an opt-in MCP server lets Claude Desktop
                 or ChatGPT build parts with no key at all.
               </p>
-              <div className="case-demo">Demo coming soon</div>
+              <CodeSample
+                file="Prompt"
+                lines={GEAR_PROMPT}
+                wrap
+                caption="The prompt behind the recording below."
+              />
+              <video
+                className="case-video"
+                src="/images/modlr3d/assistant-gear-train.mp4"
+                poster="/images/modlr3d/assistant-gear-train-poster.webp"
+                width={720}
+                height={540}
+                autoPlay
+                muted
+                loop
+                playsInline
+                aria-label="The assistant building the gear train step by step: brass spur gears, then copper bevel gears on steel shafts"
+              />
               <CodeSample file="AssistantProvider.swift" lines={PROVIDER_CODE} />
             </>
           ),
         },
       ]}
-      next={{ href: "/work/soapwiz", name: "SoapWiz" }}
+      next={{ href: "/work/locktone", name: "Locktone" }}
       footnote="Modlr3D is open source · the code is on GitHub"
     />
   );

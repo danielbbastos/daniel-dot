@@ -7,13 +7,16 @@ export default function CodeSample({
   file,
   lines,
   caption,
+  wrap,
 }: {
   file: string;
   lines: CodeLine[];
   caption?: string;
+  /** Wrap long lines instead of scrolling, for prose such as a prompt. */
+  wrap?: boolean;
 }) {
   return (
-    <figure className="code">
+    <figure className={wrap ? "code code-wrap" : "code"}>
       <div className="code-file">{file}</div>
       <pre>
         <code>

@@ -49,33 +49,60 @@ export default function Home() {
 
       <Link className="tile tile-modlr bento-modlr reveal" href="/work/modlr3d">
         <div className="tile-head">
-          <h2>Modlr3D</h2>
+          <div className="app-title">
+            <Image className="app-icon" src="/images/modlr3d/icon.png" alt="" width={56} height={56} />
+            <h2>Modlr3D</h2>
+          </div>
           <span className="tile-label">Open source · iPad · iPhone · Mac</span>
         </div>
-        <DeviceFrame alt="Modlr3D on iPad" tablet />
+        <Image
+          className="tile-shot"
+          src="/images/modlr3d/widget-ipad.webp"
+          alt="Modlr3D on iPad in dark mode, with a flange coupling in the viewport"
+          width={1600}
+          height={1297}
+        />
         <p>CAD with a custom Metal renderer and an assistant for Claude, ChatGPT and Gemini.</p>
       </Link>
 
-      <div className="tile bento-small reveal">
+      <Link className="tile bento-small reveal" href="/work/locktone">
+        <div className="app-title">
+          <Image className="app-icon" src="/images/locktone/icon.png" alt="" width={40} height={40} />
+          <h2>Locktone</h2>
+        </div>
         <span className="tile-label">macOS</span>
-        <h2>Locktone</h2>
-        <p>Music controls on the Mac Lock Screen.</p>
-      </div>
+        <p>Spotify and Apple Music controls on the Lock Screen, usable without unlocking.</p>
+        <span className="tile-more">Case study →</span>
+      </Link>
 
       <div className="tile bento-small reveal">
-        <span className="tile-label">Side project</span>
-        <h2>Music Inbox</h2>
+        <div className="app-title">
+          <Image className="app-icon" src="/images/music-inbox/icon.png" alt="" width={40} height={40} />
+          <h2>Music Inbox</h2>
+        </div>
+        <span className="tile-label">Mac side project</span>
+        <p>A menu-bar shortcut that files music into my library, skipping songs I already have.</p>
       </div>
 
-      <div className="tile bento-small reveal">
-        <span className="tile-label">Now</span>
-        <p className="big-line">Portugal · open to remote iOS roles</p>
-      </div>
+      <Link className="tile bento-small reveal" href="/now">
+        <span className="tile-label">Now · Dec 2026</span>
+        <ul className="now-list">
+          <li>Building Modlr3D&apos;s assistant</li>
+          <li>Learning synthesis on iPad</li>
+        </ul>
+        <span className="tile-more">What I&apos;m up to →</span>
+      </Link>
 
-      <div className="tile bento-small reveal">
+      <Link className="tile bento-small bento-photo reveal" href="/about">
+        <Image
+          src="/images/off-screen-waterfalls.webp"
+          alt="Waterfalls running down a green, densely wooded volcanic cliff"
+          width={1182}
+          height={665}
+        />
         <span className="tile-label">Off screen</span>
-        <p>Permaculture garden, chess, books, games, yoga, nature walks.</p>
-      </div>
+        <p>Permaculture designer. Chess, books, yoga, long walks.</p>
+      </Link>
     </div>
   );
 }

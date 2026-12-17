@@ -23,18 +23,23 @@ export default function Work() {
           <span className="tile-more">Case study →</span>
         </Link>
 
-        <div className="tile reveal">
+        <Link className="tile reveal" href="/work/locktone">
           <span className="tile-label">macOS</span>
           <h2>Locktone</h2>
           <p>
             Spotify and Apple Music controls on the Mac Lock Screen, in Liquid
-            Glass.
+            Glass, usable without unlocking.
           </p>
-        </div>
+          <span className="tile-more">Case study →</span>
+        </Link>
 
         <div className="tile reveal">
-          <span className="tile-label">Side project</span>
+          <span className="tile-label">Mac side project</span>
           <h2>Music Inbox</h2>
+          <p>
+            A menu-bar shortcut that files music into my library, skipping
+            songs I already have.
+          </p>
         </div>
 
         <a
