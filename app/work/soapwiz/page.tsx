@@ -108,7 +108,6 @@ export default function SoapWiz() {
         {
           id: "problem",
           label: "Problem",
-          title: "The problem",
           body: (
             <p>
               I surveyed every soap-making app on the market and found each one
@@ -120,13 +119,11 @@ export default function SoapWiz() {
         {
           id: "features",
           label: "Features",
-          title: "What it does",
           body: <CasePoints items={FEATURES} columns={3} />,
         },
         {
           id: "build",
           label: "Build",
-          title: "How it’s built",
           body: (
             <>
               <p>
@@ -141,7 +138,6 @@ export default function SoapWiz() {
         {
           id: "decisions",
           label: "Decisions",
-          title: "Decisions & trade-offs",
           body: <CasePoints items={DECISIONS} columns={2} />,
         },
       ]}

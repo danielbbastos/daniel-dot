@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import CaseIndex from "@/components/CaseIndex";
 import DeviceFrame, { type Shot } from "@/components/DeviceFrame";
@@ -6,19 +7,20 @@ import ShotFan from "@/components/ShotFan";
 
 type Section = {
   id: string;
-  /** Short name for the side index. */
+  /** Heading, also used in the side index. */
   label: string;
-  title: string;
   body: ReactNode;
 };
 
 type Props = {
-  theme: "soapwiz" | "modlr";
+  theme: "soapwiz" | "modlr" | "locktone";
   name: string;
   badge?: string;
   tagline: string;
-  cta: { href: string; label: string; appStore?: boolean };
-  shots: Shot[];
+  cta?: { href: string; label: string; appStore?: boolean };
+  shots?: Shot[];
+  /** A finished composite (devices already drawn in), shown instead of frames. */
+  heroImage?: { src: string; alt: string; width: number; height: number };
   /** Show the shots as a cycling fan instead of side by side. */
   fan?: boolean;
   facts: { label: string; value: string }[];
@@ -31,13 +33,16 @@ export function CasePoints({
   items,
   columns,
 }: {
-  items: { title: string; text: string }[];
+  items: { title: string; text: string; image?: { src: string; alt: string } }[];
   columns: 2 | 3;
 }) {
   return (
     <div className={`case-points cols-${columns}`}>
-      {items.map(({ title, text }) => (
+      {items.map(({ title, text, image }) => (
         <div key={title}>
+          {image && (
+            <Image className="case-point-shot" src={image.src} alt={image.alt} width={1600} height={1200} />
+          )}
           <h3>{title}</h3>
           <p>{text}</p>
         </div>
@@ -67,7 +72,8 @@ export default function CaseStudy({
   badge,
   tagline,
   cta,
-  shots,
+  shots = [],
+  heroImage,
   fan,
   facts,
   sections,
@@ -86,13 +92,19 @@ export default function CaseStudy({
           {badge && <span className="badge">{badge}</span>}
           <h1>{name}</h1>
           <p>{tagline}</p>
-          <a className="case-cta" href={cta.href}>
-            {cta.appStore && <AppStoreGlyph />}
-            {cta.label}
-          </a>
+          {cta && (
+            <a className="case-cta" href={cta.href}>
+              {cta.appStore && <AppStoreGlyph />}
+              {cta.label}
+            </a>
+          )}
         </div>
-        {fan ? (
+        {heroImage ? (
+          <Image className="case-hero-image" {...heroImage} priority />
+        ) : fan ? (
           <ShotFan shots={shots} />
+        ) : shots.length === 0 ? (
+          <div className="case-hero-slot">Screenshot coming soon</div>
         ) : (
           <div className="case-shots">
             {shots.map((shot) => (
@@ -116,11 +128,11 @@ export default function CaseStudy({
           items={sections.map(({ id, label }, i) => ({ id, label: `${number(i)} ${label}` }))}
         />
         <div className="case-content">
-          {sections.map(({ id, title, body }, i) => (
+          {sections.map(({ id, label, body }, i) => (
             <section key={id} id={id} className="case-section">
               <h2>
                 <span className="case-num">{number(i)}</span>
-                {title}
+                {label}
               </h2>
               {body}
             </section>
